@@ -1,0 +1,19 @@
+[project]
+name = "pr-approver"
+version = "0.1.0"
+description = "Auto-review GitHub PRs that request my review"
+requires-python = ">=3.13"
+dependencies = []
+
+[project.scripts]
+pr-approver = "pr_approver.__main__:main"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["pr_approver*"]
+
+[tool.setuptools.package-data]
+pr_approver = ["prompts/*.md", "schema.json"]

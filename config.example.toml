@@ -1,0 +1,69 @@
+# Copy this file to config.toml and edit it. config.toml is git-ignored.
+
+# "live" posts reviews to GitHub. "dry" only logs + notifies. Kill switch.
+mode = "live"
+
+# Reviewer model (claude CLI alias or full id).
+model = "opus"
+max_turns = 40
+review_timeout_sec = 900
+
+# Bigger PRs are not auto-reviewed: you get a notification instead.
+max_changed_lines = 1500
+max_changed_files = 60
+# true = PRs over the limits above are approved with no review (instead of a notification).
+approve_too_big = true
+
+# PRs by these GitHub logins are approved right away with no checks.
+trusted_authors = ["trusted-user"]
+
+# Devops team: their PRs that touch any devops_paths file are approved right away with no checks
+# (guard_paths do not block them). Their other PRs get the normal review.
+devops_authors = ["devops-one", "devops-two"]
+devops_paths = [
+  ".github/**",
+  "**/Dockerfile*",
+  "**/*.dockerfile",
+  "**/docker-compose*.yml",
+  "**/docker-compose*.yaml",
+  "**/.dockerignore",
+  "**/*.tf",
+  "**/*.tfvars",
+  "**/k8s/**",
+  "**/helm/**",
+  "**/charts/**",
+  "**/deploy/**",
+  "**/infra/**",
+  "**/nginx*.conf",
+  "**/Jenkinsfile",
+  "**/buildspec*.yml",
+  "**/appspec*.yml",
+  "**/Procfile",
+  "**/ecosystem.config.*",
+]
+
+# Only PRs in these repos are reviewed. Empty list = every repo.
+repos = [
+  "example-org/repo-a",
+  "example-org/repo-b",
+]
+
+# Sync PRs between these branches (e.g. staging -> production, "Production to Future Sync")
+# are approved right away with no checks.
+env_branches = ["production", "staging", "future", "hotfix"]
+
+# false = only PRs that request YOU by name. true = also team requests.
+include_team_requests = false
+
+# PRs touching these paths are approved only when the review has zero findings.
+# Any finding (even minor) -> NEEDS_HUMAN. Major/critical -> COMMENT as usual.
+guard_paths = [".github/workflows/**", "**/migrations/**", "**/*.sql", "**/auth/**"]
+
+# Global rule files the reviewer must read (knowledgebase, besides each repo's own docs).
+rule_files = [
+  "~/path/to/team-rules.md",
+]
+
+# Words that must never appear in a posted review, per repo owner.
+[banned_words]
+"example-org" = ["forbidden-word"]

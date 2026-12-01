@@ -1,0 +1,74 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "summary",
+    "findings"
+  ],
+  "properties": {
+    "summary": {
+      "type": "string"
+    },
+    "findings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "severity",
+          "category",
+          "file",
+          "line",
+          "title",
+          "comment",
+          "evidence",
+          "fix_start_line",
+          "fix_end_line",
+          "fix_code"
+        ],
+        "properties": {
+          "severity": {
+            "enum": [
+              "critical",
+              "major"
+            ]
+          },
+          "category": {
+            "enum": [
+              "sql",
+              "logic",
+              "security",
+              "knowledgebase",
+              "codebase",
+              "other"
+            ]
+          },
+          "file": {
+            "type": "string"
+          },
+          "line": {
+            "type": "integer"
+          },
+          "title": {
+            "type": "string"
+          },
+          "comment": {
+            "type": "string"
+          },
+          "evidence": {
+            "type": "string"
+          },
+          "fix_start_line": {
+            "type": "integer"
+          },
+          "fix_end_line": {
+            "type": "integer"
+          },
+          "fix_code": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}
